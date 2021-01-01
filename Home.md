@@ -1,0 +1,130 @@
+# Pandas
+
+Here we'll be learning about **Pandas**, used to load and manipulate datasets. Pandas makes preparing, analyzing, and presenting data easy. 
+
+## Installation 
+
+1. Mac and Linux users can use the following command:
+
+`pip install pandas`
+
+2. Windows users can use the following command from command line:
+
+`python -m pip install pandas`
+
+To use pandas in your code you'll simply use the following command:
+
+`import pandas as pd`
+
+## Basics
+
+### Series 
+
+In pandas series refers to a 1d array . pd.Series() constructor is used to create a series object.
+
+```python
+data = np.array(['p', 'a', 'n', 'd', 'a', 's'])       
+s = pd.Series(data)      
+print(s)  
+```
+
+It produces the following output:
+
+```
+0    p
+1    a
+2    n
+3    d
+4    a
+5    s
+dtype: object
+```
+As you can see pandas adds indices on its own.  
+Indexing a series is quite simple.
+
+```python
+print(s[0])
+print(s[:2])
+```
+
+Output:
+
+```
+p
+0    p
+1    a
+dtype: object
+```
+
+### Dataframes
+
+Dataframes are 2 dimensional arrays, and you'll be using them more often.  
+Dataframes provide an important advantage, each column in a dataframe can be of different datatypes. Pandas provides many functions that allow us to perform various operations on these dataframes.  
+
+To create a dataframe we use **pd.DataFrame()** constructor. It has the following syntax
+
+`pd.DataFrame(data, index, columns, dtype, copy)`
+
+**data** can be array, series, or dict.
+**index** can be used to provide indices of our own, defaults to (0, 1, 2, ..., range-1).   
+**columns** is used for specifying labels for each column. It defaults to range index if no labels are provided.  
+**dtype** can be used to enforce a single datatype to all columns.  
+**copy** is a boolean value, set to false by default. When set to true, a copy of the original data is created. So changes to original data won't reflect in the dataframe. 
+
+```python
+cars = ["G 90", "S Class", "A8", "7 Series"]
+hp = np.array([365, 612, 335, 535])
+mpg = np.array([20, 23, 22, 20])
+df = pd.DataFrame(data={'Cars' : cars, 'Horsepower' : hp, 'Miles Per Gallon' : mpg}, index=['car1', 'car2', 'car3', 'car4'])
+print(df)
+```
+Output:
+```
+          Cars  Horsepower  Miles Per Gallon
+car1      G 90         365                20
+car2   S Class         612                23
+car3        A8         335                22
+car4  7 Series         535                20
+```
+Accessing data in a pandas dataframe is a little bit different from numpy.  
+To access a column, we can directly pass the label inside square brackets. To get a row, we use the **loc** method. To simply access the data by indices, we use the **iloc** method. **:** is used to indicate selection of all values in that row or column.
+
+```python
+print(df['Cars']) # Gets entire column, is same as
+print(df.iloc[:, 0])
+print('')
+print(df.loc['car2']) # Gets entire row, is same as
+print(df.iloc[1, :]) 
+print('')
+print(df['Miles Per Gallon'].loc['car3']) # Is same as
+print(df.iloc[2, 2])
+```
+Output:
+```
+car2     S Class
+car3          A8
+car4    7 Series
+Name: Cars, dtype: object
+car1        G 90
+car2     S Class
+car3          A8
+car4    7 Series
+Name: Cars, dtype: object
+
+Cars                S Class
+Horsepower              612
+Miles Per Gallon         23
+Name: car2, dtype: object
+Cars                S Class
+Horsepower              612
+Miles Per Gallon         23
+Name: car2, dtype: object
+
+22
+22
+```
+To append row(s) to a dataframe, pandas makes use of the append method. It takes a dataframe or series object as parameter. The syntax is as follows:
+
+```python
+df = df.append(row) # row is a dataframe object
+``` 
