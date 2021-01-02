@@ -1,6 +1,6 @@
 # Pandas
 
-Here we'll be learning about **Pandas**, used to load and manipulate datasets. Pandas makes preparing, analyzing, and presenting data easy. 
+Here we'll be learning about **Pandas**, used to load and manipulate datasets. Pandas makes preparing, analyzing, and presenting data easy. We'll be looking at some functions that are used often. It is strongly recommended that you do look at the documentation for these functions when you use them. You might find some parameters useful to your use case, that may not be mentioned here. Plus it's always a good practice to learn from the documentation.
 
 ## Installation 
 
@@ -128,6 +128,7 @@ To append row(s) to a dataframe, pandas makes use of the append method. It takes
 ```python
 df = df.append(row) # row is a dataframe object
 ``` 
+Note that you need to assign df.append() to df, this is because the append function returns an object. It does not work inplace. 
 
 ### Useful dataframe methods
 
@@ -183,5 +184,33 @@ Miles Per Gallon    4
 dtype: int64
 ```
 
-**sort_values** sorts the dataframe by column label passed in as parameter. You can also pass in multiple labels, so when 2 values for a label are the same, the corresponding rows in the next label will be checked.   
+**sort_values** sorts the dataframe by column label passed in as parameter. You can also pass in multiple labels, so when 2 values for a label are the same, the corresponding rows in the next label will be checked.  
+**apply** can be used to apply operations for each column.    
 
+```python
+df=df.sort_values(ascending=False, by=['Miles Per Gallon', 'Horsepower'])
+print(df)
+print(df['Horsepower'].apply(lambda x : 1.1*x + 5)) # Read up about lambda function if you're new to python
+```
+
+Output:
+
+```
+          Cars  Horsepower Miles Per Gallon
+car2   S Class         612               23
+car4  7 Series         535               20
+car1      G 90         365               20
+car3        A8         335             None
+car2    678.2
+car4    593.5
+car1    406.5
+car3    373.5
+Name: Horsepower, dtype: float64
+```
+## Dealing with missing values  
+
+Often you'll find datasets with missing values. It's always good practice to check for missing values. Pandas provides functions to do exactly that. And guess what, there also functions to "fix" these missing values, to ensure minimum loss of information.   
+
+**isna** is used to find out null values in a dataframe . It returns a Dataframe object with positions corresponding to missing data set to true.  
+**dropna** simply drops a row if it contains at least one null value. You can set a different threshold, by making use of the **thresh** parameter, if you want the row to be dropped only if it has say 2 null values.  
+**fillna** fills null values using the specified method.
