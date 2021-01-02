@@ -214,3 +214,53 @@ Often you'll find datasets with missing values. It's always good practice to che
 **isna** is used to find out null values in a dataframe . It returns a Dataframe object with positions corresponding to missing data set to true.  
 **dropna** simply drops a row if it contains at least one null value. You can set a different threshold, by making use of the **thresh** parameter, if you want the row to be dropped only if it has say 2 null values.  
 **fillna** fills null values using the specified method.
+
+```python
+# Making a dataframe with missing values
+cars = ["G 90", "S Class", "A8", "7 Series"]
+hp = np.array([365, np.NaN,335, 535]) # NaN is not exactly the same as None, but it will be considered as null
+mpg = np.array([20, None, None, 20])
+df = pd.DataFrame(data={'Cars' : cars, 'Horsepower' : hp, 'Miles Per Gallon' : mpg}, index=['car1', 'car2', 'car3', 'car4'])
+print(df.isna())
+print('')
+print(df.isna().sum()) #Gives a count of null values
+print('') 
+print(df.dropna(thresh=2))# Only car2 row is dropped
+print('')
+print(df['Miles Per Gallon'].fillna(df['Miles Per Gallon'].mean())) # You can give custom methods also to fill missing values
+```
+Output:
+```
+       Cars  Horsepower  Miles Per Gallon
+car1  False       False             False
+car2  False        True              True
+car3  False       False              True
+car4  False       False             False
+
+Cars                0
+Horsepower          1
+Miles Per Gallon    2
+dtype: int64
+
+          Cars  Horsepower Miles Per Gallon
+car1      G 90       365.0               20
+car3        A8       335.0             None
+car4  7 Series       535.0               20
+
+car1    20.0
+car2    20.0
+car3    20.0
+car4    20.0
+Name: Miles Per Gallon, dtype: float64
+```
+
+## Other Functions
+
+**read_csv** is used to get csv files. Simply passing the filename with correct address is enough to get the csv file, but there are many parameters you can use according to your needs. It returns a dataframe object. 
+
+```python
+df = pd.get_csv("filename")
+```
+
+**to_csv** is a dataframe object method to convert a convert a dataframe to csv file. You simply need to pass the filename. 
+
