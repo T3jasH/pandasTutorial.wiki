@@ -128,3 +128,25 @@ To append row(s) to a dataframe, pandas makes use of the append method. It takes
 ```python
 df = df.append(row) # row is a dataframe object
 ``` 
+
+### Useful dataframe methods
+
+**axes** returns a list of row and column labels.
+
+```python
+print(df.axes)
+```
+
+Output:
+
+```python
+[Index(['car1', 'car2', 'car3', 'car4'], dtype='object'), Index(['Cars', 'Horsepower', 'Miles Per Gallon'], dtype='object')]
+```
+
+**shape** returns a tuple containing number of rows and columns in the dataframe.
+
+```python
+print(df.shape)
+```
+
+Output:
