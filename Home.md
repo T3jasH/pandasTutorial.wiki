@@ -143,10 +143,45 @@ Output:
 [Index(['car1', 'car2', 'car3', 'car4'], dtype='object'), Index(['Cars', 'Horsepower', 'Miles Per Gallon'], dtype='object')]
 ```
 
-**shape** returns a tuple containing number of rows and columns in the dataframe.
+**shape** returns a tuple containing number of rows and columns in the dataframe.  
+**size** returns total number of elements in the dataframe.
 
 ```python
 print(df.shape)
+print(df.size)
 ```
 
 Output:
+```
+(4, 3)
+12
+```
+
+**head and tail**  
+head returns the first n rows of the dataframe whereas tail returns last n rows of the dataframe. If no parameter is passed, first/last 5 rows will be returned.
+
+**mean** returns mean of all values along the mentioned axis(row or column here). You can also pass in label for a column to get sum of all values in that column.    
+**count** returns a count of all non null observations.  
+In addition to these, pandas provides many other mathematical functions for median, mode, standard deviation, absolute value, etc.
+
+```python
+print(df.head(2))
+print(df['Miles Per Gallon'].mean()) # axis is 0 by default
+print(df.count())
+```
+
+Output:
+
+```
+         Cars  Horsepower  Miles Per Gallon
+car1     G 90         365                20
+car2  S Class         612                23
+21.25
+Cars                4
+Horsepower          4
+Miles Per Gallon    4
+dtype: int64
+```
+
+**sort_values** sorts the dataframe by column label passed in as parameter. You can also pass in multiple labels, so when 2 values for a label are the same, the corresponding rows in the next label will be checked.   
+
