@@ -262,5 +262,5 @@ Name: Miles Per Gallon, dtype: float64
 df = pd.read_csv("filename")
 ```
 
-**to_csv** is a dataframe object method to convert a convert a dataframe to csv file. You simply need to pass the filename. 
+**to_csv** is a dataframe object method to convert a dataframe to csv file. You simply need to pass the filename. 
 
