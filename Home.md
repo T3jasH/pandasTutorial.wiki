@@ -1,6 +1,6 @@
 # Pandas
 
-Here we'll be learning about **Pandas**, used to load and manipulate datasets. Pandas makes preparing, analyzing, and presenting data easy. We'll be looking at some functions that are used often. It is strongly recommended that you do look at the documentation for these functions when you use them. You might find some parameters useful to your use case, that may not be mentioned here. Plus it's always a good practice to learn from the documentation.
+Here we'll be learning about **Pandas**, a popular library used to load and manipulate datasets. Pandas makes preparing, analyzing, and presenting data easy. We'll be looking at some functions that are used often. It is strongly recommended that you do look at the documentation for these functions when you use them. You might find some parameters useful to your use case, that may not be mentioned here. Plus it's always a good practice to learn from the documentation.
 
 ## Installation 
 
@@ -65,7 +65,7 @@ To create a dataframe we use **pd.DataFrame()** constructor. It has the followin
 
 `pd.DataFrame(data, index, columns, dtype, copy)`
 
-**data** can be array, series, or dict.
+**data** can be array, series, or dict.   
 **index** can be used to provide indices of our own, defaults to (0, 1, 2, ..., range-1).   
 **columns** is used for specifying labels for each column. It defaults to range index if no labels are provided.  
 **dtype** can be used to enforce a single datatype to all columns.  
@@ -130,7 +130,7 @@ df = df.append(row) # row is a dataframe object
 ``` 
 Note that you need to assign df.append() to df, this is because the append function returns an object. It does not work inplace. 
 
-### Useful dataframe methods
+## Useful dataframe methods
 
 **axes** returns a list of row and column labels.
 
